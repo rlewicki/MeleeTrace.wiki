@@ -45,6 +45,24 @@ By default, melee traces are using `WorldStatic` collision channel. This can be 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ed30b14a-6a62-4b21-8db7-d7618dbd51eb)
 
 # Use cases
+## Slash attack
+This is the case that was presented in the gallery videos and in the section above. You define start and end socket of a weapon and use single anim notify state to define beginning and the end of the trace.
+
+## Double sword attack
+This is the case where a character holds one sword in each hand. Due to the fact that the system is scanning for a first matching skeletal mesh where defined sockets exist it is important for both swords skeletal meshes to have unique set of sockets. This way we can identify left hand sword by it having sockets named `TraceStart_LeftSword` and `TraceEnd_LeftSword`, and the right hand sword by it having sockets named `TraceStart_RightSword` and `TraceEnd_RightSword`.
+
+With the above set you can simply define two anim notify states in parallel in separate notify tracks and it will work as expected.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/01ed1a78-748d-4423-a895-9d3cd1aa7a79)
+
+## Stomp attack
+This kind of attack is special because it's basically an instant attack that doesn't really have duration but it also has the same beginning and the end (in most cases). Luckily the system will handle this case just fine.
+
+Add Melee Trace anim notify state to the animation and make it just one frame long. In the properties of the state define `Start Socket Name` and `End Socket Name` to the same value. Reduce `Trace Density` to 1. Inrease `Radius` to match the stomp/explosion radius. That's it, the attack is ready to go.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/3443acbb-eb24-4b47-bb67-15bcc433bb29)
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6785d32f-ce88-4942-ada4-011cda4b021a)
 
 # Debugging
 
