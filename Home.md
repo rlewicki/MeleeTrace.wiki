@@ -1,12 +1,48 @@
 # Quick Start
 ## Actor Component
-The heart of the plugin is inside the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character. There is no data to be defined directly in the component itself. Everything is configured using global settings or properties of the trace anim notify state.
+The heart of the plugin is the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character. There is no data to be defined directly in the component itself. Example hierarchy for a character:
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/10b1a642-b086-41a9-9788-5531fc7938b0)
 
 ## Anim Notify State
-TBD
+This is where data for each individual trace is defined. First thing to do is to add a `Melee Trace` anim notify state to a `Notifies` track. Then match it's start and end position to match when you want to start tracing for hits and when you want to stop.
+
+Example start:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/be723679-9350-49e0-a177-432dd129030b)
+
+Example end:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/cf5d9e5a-11c4-4cfe-a4f4-38c07484852d)
+
+Then inside the anim state properties specify `Start Socket Name` and `End Socket Name`. **The sockets can be either character's skeleton sockets OR sockets on a weapon skeletal mesh that is attached in runtime.** The melee trace component is scanning it's owner and all attached skeletal mesh components looking for one where both of the defined sockets exist.
+
+`Radius` property defines the sphere trace radius used for tracing the hits. Default value of 1.0 results in sort of line trace.
+
+`Trace Density` property defines how many sample points will be generated between the start socket and the end socket.
+
+Example trace data configuration:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5a0e2704-ae1c-4c86-b322-802d95941b1e)
+
+## Delegates
+There are three delegates that are broadcasted from the `Melee Trace Component`.
+
+`On Trace Start` is broadcasted whenever a new trace is started. Please note that single animation can have more than one trace (more than one anim notify states).
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6a7f006b-1b5c-4399-a8a5-904ad483d917)
+
+`On Trace End` is broadcasted whenever a trace ends. Please note that this doesn't mean attack animation is finished. There might be more traces defined further down the animation itself.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/d3488d8f-2dc8-4b9d-981b-9c6ab27fabb6)
+
+`On Trace Hit` is broadcasted whenever a trace hits a target. This is the best place if you would like to spawn hit effects and apply damage to hit target. Please note that single trace can hit an arbitrary actor ONCE. Each consecutive hit is ignored for this trace.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6ea6a1d1-7d6b-4cc3-a836-b720f0ede999)
 
 ## Project Settings
 TBD
+
+# Use cases
 
 # Debugging
 
