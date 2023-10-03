@@ -40,9 +40,15 @@ There are three delegates that are broadcasted from the `Melee Trace Component`.
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6ea6a1d1-7d6b-4cc3-a836-b720f0ede999)
 
 ## Project Settings
-TBD
+By default, melee traces are using `WorldStatic` collision channel. This can be changed globally in the `Project Settings` inside `Game -> Melee Trace Settings`.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ed30b14a-6a62-4b21-8db7-d7618dbd51eb)
 
 # Use cases
 
 # Debugging
+For debugging purposes there are two console variables exposed for the user. To use console variable open a console by hitting `~` key and start typing.
 
+`MeleeTrace.ShouldDrawDebug <value>` - default value set to 0. Change to `1` or `true` to see debug drawings of the traces.
+
+`MeleeTrace.DrawDebugDuration <duration>` - default value set to 1.0. Change to arbitrary positive value to make debug drawings visible for a shorter or longer period of time.
