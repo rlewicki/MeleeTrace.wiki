@@ -1,6 +1,9 @@
 # Quick Start
 ## Actor Component
-The heart of the plugin is the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character. There is no data to be defined directly in the component itself. Example hierarchy for a character:
+The heart of the plugin is the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character. There is no data to be defined directly in the component itself. 
+
+Example hierarchy for a character:
+
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/10b1a642-b086-41a9-9788-5531fc7938b0)
 
 ## Anim Notify State
