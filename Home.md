@@ -17,7 +17,7 @@ Example end:
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/cf5d9e5a-11c4-4cfe-a4f4-38c07484852d)
 
-Then inside the anim state properties specify `Start Socket Name` and `End Socket Name`. **The sockets can be either character's skeleton sockets OR sockets on a weapon skeletal mesh that is attached in runtime.** The melee trace component is scanning it's owner and all attached skeletal mesh components looking for one where both of the defined sockets exist.
+Then inside the anim state properties specify `Start Socket Name` and `End Socket Name`. **The sockets can be either character's skeleton sockets OR sockets on a weapon skeletal or static mesh that is part of the owner's actor blueprint or is attached at runtime.** The melee trace component is scanning it's owner and all attached mesh components (both static and skeletal, using `UMeshComponent` base class) looking for one where both of the defined sockets exist.
 
 `Radius` property defines the sphere trace radius used for tracing the hits. Default value of 1.0 results in sort of line trace.
 
