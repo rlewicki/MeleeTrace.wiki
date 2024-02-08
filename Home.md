@@ -27,7 +27,7 @@ Example trace data configuration:
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5a0e2704-ae1c-4c86-b322-802d95941b1e)
 
-## Delegates
+## Events
 There are three delegates that are broadcasted from the `Melee Trace Component`.
 
 `On Trace Start` is broadcasted whenever a new trace is started. Please note that single animation can have more than one trace (more than one anim notify states).
@@ -41,6 +41,10 @@ There are three delegates that are broadcasted from the `Melee Trace Component`.
 `On Trace Hit` is broadcasted whenever a trace hits a target. This is the best place if you would like to spawn hit effects and apply damage to hit target. Please note that single trace can hit an arbitrary actor ONCE. Each consecutive hit is ignored for this trace.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6ea6a1d1-7d6b-4cc3-a836-b720f0ede999)
+
+There is also a `Wait for Melee Trace Event Hit` latent node that tightly packs all three of the above however it does expose data that is broadcasted together with `On Trace Start` and `On Trace End`.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/01632035-aec3-4529-b759-1ad1927100e4)
 
 ## Project Settings
 By default, melee traces are using `WorldStatic` collision channel. This can be changed globally in the `Project Settings` inside `Game -> Melee Trace Settings`.
