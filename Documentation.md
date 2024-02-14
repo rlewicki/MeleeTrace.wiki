@@ -66,6 +66,8 @@ The component itself has only one property which is the trace channel used for t
 
 `Melee Trace Info` - this is a structure that defines all the properties for a trace. `Trace Shape` property is an instance of an object that can be one of the shapes described in the [Trace Shapes](https://github.com/rlewicki/MeleeTrace/wiki#trace-shapes) paragraph.
 
+**Please note that the socket start and socket end are socket names of any mesh component attached to the actor that is the owner of the `Melee Trace Component`. It will also work if you attach child actors to your owner and have mesh component inside that child actor.**
+
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ddeff06a-3e30-4a67-b4ce-4760add0d4c2)
 
 ### Trace Shapes
@@ -94,28 +96,7 @@ The component itself has only one property which is the trace channel used for t
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/e03b4bbc-85d0-4018-b955-c81cabc5338e)
 
-## Anim Notify State
-This is where data for each individual trace is defined. First thing to do is to add a `Melee Trace` anim notify state to a `Notifies` track. Then match it's start and end position to match when you want to start tracing for hits and when you want to stop.
-
-Example start:
-
-![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/be723679-9350-49e0-a177-432dd129030b)
-
-Example end:
-
-![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/cf5d9e5a-11c4-4cfe-a4f4-38c07484852d)
-
-Then inside the anim state properties specify `Start Socket Name` and `End Socket Name`. **The sockets can be either character's skeleton sockets OR sockets on a weapon skeletal or static mesh that is part of the owner's actor blueprint or is attached at runtime.** The melee trace component is scanning it's owner and all attached mesh components (both static and skeletal, using `UMeshComponent` base class) looking for one where both of the defined sockets exist.
-
-`Radius` property defines the sphere trace radius used for tracing the hits. Default value of 1.0 results in sort of line trace.
-
-`Trace Density` property defines how many sample points will be generated between the start socket and the end socket.
-
-Example trace data configuration:
-
-![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5a0e2704-ae1c-4c86-b322-802d95941b1e)
-
-## Events
+### Events
 There are three delegates that are broadcasted from the `Melee Trace Component`.
 
 `On Trace Start` is broadcasted whenever a new trace is started. Please note that single animation can have more than one trace (more than one anim notify states).
@@ -130,9 +111,28 @@ There are three delegates that are broadcasted from the `Melee Trace Component`.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6ea6a1d1-7d6b-4cc3-a836-b720f0ede999)
 
+### Async nodes
+
 There is also a `Wait for Melee Trace Event Hit` latent node that tightly packs all three of the above however it does expose data that is broadcasted together with `On Trace Start` and `On Trace End`.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/01632035-aec3-4529-b759-1ad1927100e4)
+
+## Anim Notify State
+Anim notify state is a very convenient way to define the data for the trace as well as perfectly time it's start and end. To add anim notify state to your animation right click on the notify track, choose anim notify state and find `Melee Trace`. Then adjust start and end position as you wish.
+
+Example start:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/be723679-9350-49e0-a177-432dd129030b)
+
+Example end:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/cf5d9e5a-11c4-4cfe-a4f4-38c07484852d)
+
+Then inside the anim notify state properties fill in the data inside `Melee Trace Info` structure same way as in case for `Start Trace` function described earlier.
+
+Example trace data configuration:
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5a0e2704-ae1c-4c86-b322-802d95941b1e)
 
 ## Project Settings
 By default, melee traces are using `WorldStatic` collision channel. This can be changed globally in the `Project Settings` inside `Game -> Melee Trace Settings`.
