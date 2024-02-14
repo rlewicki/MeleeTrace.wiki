@@ -1,10 +1,89 @@
 # Quick Start
-## Actor Component
-The heart of the plugin is the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character. There is no data to be defined directly in the component itself. 
+## Melee Trace Component
+The heart of the plugin is the `UMeleeTraceComponent` actor component. This component should be attached to an actor that will be the owner of the traces. In most cases this will be a character.
 
-Example hierarchy for a character:
+Example character actor's hierarchy:
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/10b1a642-b086-41a9-9788-5531fc7938b0)
+
+### Properties
+The component itself has only one property which is the trace channel used for tracing hits. Please note that the default value for this property is assigned from [Project Settings](#) but be overriden per component here.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ea752170-402b-4577-8a02-1754e8429ab4)
+
+### API
+`Start Trace`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/91a21f40-33a2-4721-8594-eaf0184c9e5c)
+
+`End Trace`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/0dc8be19-fc97-40a0-8ba9-10c1405fb655)
+
+`Start Trace With Context`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9993058e-f332-41ab-8d63-39fd8f7831f1)
+
+`End Trace With Context`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9e5ed967-531f-4c1e-ac80-36b55357a4ec)
+
+`Force End All Traces`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ebc0e91e-70a5-47da-8f30-f2f6d64f02ef)
+
+`Is Any Trace Active`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6c65dfa2-a599-4b5b-96c1-551b7223388d)
+
+`Set Trace Channel`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/e3f51434-822a-46b1-a87b-8f80d53e75f0)
+
+`Get Trace Channel`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5626b21a-089a-4a02-9b34-c63a019b88ba)
+
+`Get Actors Hit By Trace`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9b9f6b69-2df5-49fc-a861-9af29a33b069)
+
+`Get Actors Hit By Trace With Context`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/113eb674-727b-48dc-88f9-6a23dfd156f6)
+
+`Invalidate Melee Trace Handle`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/95cb2f3f-e48b-471b-8571-b65b2f277a4e)
+
+`Is Melee Trace Handle Valid`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/04c1909f-beb8-4afa-800c-f0d354b7f79d)
+
+### Other
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ddeff06a-3e30-4a67-b4ce-4760add0d4c2)
+
+Notice that the structure has object instance property which can be one of the following:
+
+`Make Line Shape`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/36e4710e-9664-46cc-b5fb-ce5c1e443fde)
+
+`Make Sphere Shape`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/8f1fbd7a-2801-48e7-91bc-a1442ba533cc)
+
+`Make Capsule Shape`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/f7ba36f2-8e80-49fb-a68b-66f2ee44c57a)
+
+`Make Box Shape`
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ac372083-8fb6-4005-8508-faca98f74419)
+
+Each shape has it's own properties for user to define.
+
 
 ## Anim Notify State
 This is where data for each individual trace is defined. First thing to do is to add a `Melee Trace` anim notify state to a `Notifies` track. Then match it's start and end position to match when you want to start tracing for hits and when you want to stop.
