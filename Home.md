@@ -12,78 +12,87 @@ The component itself has only one property which is the trace channel used for t
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ea752170-402b-4577-8a02-1754e8429ab4)
 
 ### API
-`Start Trace`
+`Start Trace` - call this to manually start tracing. This function call takes 1 parameter which is `Melee Trace Info` structure. This structure is described with more details in the next paragraph below. The function returns `Melee Trace Instance Handle`. 
+
+**User is responsible for storing this handle and use it whenever calling an `End Trace` function**.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/91a21f40-33a2-4721-8594-eaf0184c9e5c)
 
-`End Trace`
+`End Trace` - call this to manually stop tracing. This function call takes 1 parameter which is `Melee Trace Instance Handle`.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/0dc8be19-fc97-40a0-8ba9-10c1405fb655)
 
-`Start Trace With Context`
+`Start Trace With Context` - this is an alternative to `Start Trace` function for cases where user cannot store any state thus cannot store trace instance handle. Example of such _user_ is anim notify state which cannnot store any state, so instead the object is used to generate unique hash that is associated with the trace. It has a limitation that it cannot start more than one trace for the same context object and so is not a recommended way.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9993058e-f332-41ab-8d63-39fd8f7831f1)
 
-`End Trace With Context`
+`End Trace With Context` - matching function to `Start Trace With Context`. Please note that context object must be exactly the same object that was used for the corresponding start trace function.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9e5ed967-531f-4c1e-ac80-36b55357a4ec)
 
-`Force End All Traces`
+`Force End All Traces` - forcefully ends all traces for this component. Useful for cases when a character dies for example.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ebc0e91e-70a5-47da-8f30-f2f6d64f02ef)
 
-`Is Any Trace Active`
+`Is Any Trace Active` - returns bool whether this component is executing any trace at the moment or not.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6c65dfa2-a599-4b5b-96c1-551b7223388d)
 
-`Set Trace Channel`
+`Set Trace Channel` - manually overrides trace channel in runtime.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/e3f51434-822a-46b1-a87b-8f80d53e75f0)
 
-`Get Trace Channel`
+`Get Trace Channel` - returns trace channel currently set for this component.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5626b21a-089a-4a02-9b34-c63a019b88ba)
 
-`Get Actors Hit By Trace`
+`Get Actors Hit By Trace` - returns an array of unique actors that have been hit by the trace specified by the trace instance handle.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/9b9f6b69-2df5-49fc-a861-9af29a33b069)
 
-`Get Actors Hit By Trace With Context`
+`Get Actors Hit By Trace With Context` - same as `Get Actors Hit By Trace` but with context object instead trace instance handle.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/113eb674-727b-48dc-88f9-6a23dfd156f6)
 
-`Invalidate Melee Trace Handle`
+`Invalidate Melee Trace Handle` - invalidates trace handle
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/95cb2f3f-e48b-471b-8571-b65b2f277a4e)
 
-`Is Melee Trace Handle Valid`
+`Is Melee Trace Handle Valid` - checks if a trace handle is valid
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/04c1909f-beb8-4afa-800c-f0d354b7f79d)
 
-### Other
+### Structures
+
+`Melee Trace Info` - this is a structure that defines all the properties for a trace. `Trace Shape` property is an instance of an object that can be one of the shapes described in the [Trace Shapes](https://github.com/rlewicki/MeleeTrace/wiki#trace-shapes) paragraph.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ddeff06a-3e30-4a67-b4ce-4760add0d4c2)
 
-Notice that the structure has object instance property which can be one of the following:
+### Trace Shapes
 
 `Make Line Shape`
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/36e4710e-9664-46cc-b5fb-ce5c1e443fde)
 
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5fc0f383-1734-407c-9dc2-11686ec626de)
+
 `Make Sphere Shape`
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/8f1fbd7a-2801-48e7-91bc-a1442ba533cc)
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/1042b40e-d399-4eca-a781-a1b731b75678)
 
 `Make Capsule Shape`
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/f7ba36f2-8e80-49fb-a68b-66f2ee44c57a)
 
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/b6a24909-59a9-467b-8fc4-a953b60ede24)
+
 `Make Box Shape`
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ac372083-8fb6-4005-8508-faca98f74419)
 
-Each shape has it's own properties for user to define.
-
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/e03b4bbc-85d0-4018-b955-c81cabc5338e)
 
 ## Anim Notify State
 This is where data for each individual trace is defined. First thing to do is to add a `Melee Trace` anim notify state to a `Notifies` track. Then match it's start and end position to match when you want to start tracing for hits and when you want to stop.
