@@ -7,7 +7,7 @@ Example character actor's hierarchy:
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/10b1a642-b086-41a9-9788-5531fc7938b0)
 
 ### Properties
-The component itself has only one property which is the trace channel used for tracing hits. Please note that the default value for this property is assigned from [Project Settings](#) but be overriden per component here.
+The component itself has only one property which is the trace channel used for tracing hits. Please note that the default value for this property is assigned from [Project Settings](https://github.com/rlewicki/MeleeTrace/wiki#project-settings) but be overriden per component here.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/ea752170-402b-4577-8a02-1754e8429ab4)
 
