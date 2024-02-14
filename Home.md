@@ -161,7 +161,14 @@ Add Melee Trace anim notify state to the animation and make it just one frame lo
 
 # Debugging
 
-For debugging purposes there are two console variables exposed for the user. To use console variable open a console by hitting `~` key and start typing.
+## Editor developer settings
+
+User can access some debug properties inside Editor Preferences as seen in the screenshot below.
+
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6410b4d3-9e37-488e-b399-c568d49ad390)
+
+## CVars
+Debug properties exposed in the editor preferences are the same values that can be accessed via console command. To enter console command press `~` key and type one of the below:
 
 `MeleeTrace.ShouldDrawDebug <value>` - default value set to 0. Change to `1` or `true` to see debug drawings of the traces.
 
