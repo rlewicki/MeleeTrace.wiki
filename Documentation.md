@@ -113,7 +113,7 @@ There are three delegates that are broadcasted from the `Melee Trace Component`.
 
 ### Async nodes
 
-There is also a `Wait for Melee Trace Event Hit` latent node that tightly packs all three of the above however it does expose data that is broadcasted together with `On Trace Start` and `On Trace End`.
+`Wait for Melee Trace Event Hit` - a latent node that tightly packs all three melee trace component's delegates, however it **doesn't** expose data that is normally broadcasted together with `On Trace Start` and `On Trace End` delegates.
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/01632035-aec3-4529-b759-1ad1927100e4)
 
