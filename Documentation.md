@@ -157,7 +157,7 @@ Add Melee Trace anim notify state to the animation and make it just one frame lo
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/3443acbb-eb24-4b47-bb67-15bcc433bb29)
 
-![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6785d32f-ce88-4942-ada4-011cda4b021a)
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/88bdc85e-1628-4efd-82fa-169648a4113d)
 
 # Debugging
 
