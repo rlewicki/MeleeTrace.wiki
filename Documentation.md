@@ -132,7 +132,7 @@ Then inside the anim notify state properties fill in the data inside `Melee Trac
 
 Example trace data configuration:
 
-![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/5a0e2704-ae1c-4c86-b322-802d95941b1e)
+![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/eff5f100-c656-47b7-b0ce-e5c4b3ad8d9d)
 
 ## Project Settings
 By default, melee traces are using `WorldStatic` collision channel. This can be changed globally in the `Project Settings` inside `Game -> Melee Trace Settings`.
