@@ -167,6 +167,18 @@ User can access some debug properties inside Editor Preferences as seen in the s
 
 ![image](https://github.com/rlewicki/MeleeTrace/assets/10658394/6410b4d3-9e37-488e-b399-c568d49ad390)
 
+## Debug draw colors
+
+User can change debug drawing color in plugin's project settings as seen in the screenshot below:
+
+![318046578-1a9d4924-0ef4-49a4-a4d1-6fd27594cc19](https://github.com/rlewicki/MeleeTrace/assets/10658394/908219f3-5e46-4d9a-8a72-a4f0c61d2a64)
+
+## Trace preview in animation editor
+
+User can toggle debug drawing for traces during animation preview in the animation editor without entering the game. Note that this option is disabled by default and need to be toggled in the anim notify properties.
+
+![318046075-c587a8be-62ec-40dd-b315-34c35ddb0402](https://github.com/rlewicki/MeleeTrace/assets/10658394/b1764b45-40f0-45b0-b155-dc3aa32fbad6)
+
 ## CVars
 Debug properties exposed in the editor preferences are the same values that can be accessed via console command. To enter console command press `~` key and type one of the below:
 
